@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Modifier un livre</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff9f0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(255, 140, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff8c00, #ff6b00);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ff8c00;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffe0c0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #ff8c00;
+            box-shadow: 0 0 10px rgba(255, 140, 0, 0.2);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-submit {
+            flex: 1;
+            padding: 12px;
+            background-color: #ff8c00;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #ff6b00;
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            flex: 1;
+            padding: 12px;
+            background-color: #fff0e0;
+            color: #ff8c00;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            text-align: center;
+            border: 1px solid #ff8c00;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background-color: #ff8c00;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9em;
+        }
+
+        .footer span {
+            color: #ff8c00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Modifier le livre</h1>
+        </div>
+
+        <div class="form-container">
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label>Titre du livre</label>
+                    <input type="text" name="titre" value="{{ livre.titre }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Auteur</label>
+                    <input type="text" name="auteur" value="{{ livre.auteur }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>ISBN</label>
+                    <input type="text" name="isbn" value="{{ livre.isbn }}" pattern="[0-9]{13}" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Modifier</button>
+                    <a href="{% url 'accueil' %}" class="btn-cancel">Annuler</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 - <span>Gestion de Bibliothèque</span> - Projet Django</p>
+        </div>
+    </div>
+</body>
+</html>

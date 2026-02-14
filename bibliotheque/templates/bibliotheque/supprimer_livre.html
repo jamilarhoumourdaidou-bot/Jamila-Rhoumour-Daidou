@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Supprimer un livre</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff9f0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(255, 140, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff8c00, #ff6b00);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+        }
+
+        .warning-container {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .warning-icon {
+            font-size: 4em;
+            color: #ff8c00;
+            margin-bottom: 20px;
+        }
+
+        .warning-message {
+            background-color: #fff3e0;
+            border: 2px solid #ff8c00;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .warning-message p {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .book-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #ff8c00;
+            margin: 10px 0;
+        }
+
+        .book-author {
+            color: #666;
+            font-style: italic;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-delete {
+            flex: 1;
+            padding: 12px;
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-delete:hover {
+            background-color: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .btn-cancel {
+            flex: 1;
+            padding: 12px;
+            background-color: #fff0e0;
+            color: #ff8c00;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            text-align: center;
+            border: 1px solid #ff8c00;
+            transition: all 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background-color: #ff8c00;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9em;
+        }
+
+        .footer span {
+            color: #ff8c00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Confirmer la suppression</h1>
+        </div>
+
+        <div class="warning-container">
+            <div class="warning-icon">⚠️</div>
+
+            <div class="warning-message">
+                <p>Êtes-vous sûr de vouloir supprimer le livre suivant ?</p>
+                <div class="book-title">{{ livre.titre }}</div>
+                <div class="book-author">par {{ livre.auteur }}</div>
+                <p style="color: #dc3545; margin-top: 15px;">Cette action est irréversible !</p>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-actions">
+                    <button type="submit" class="btn-delete">Oui, supprimer</button>
+                    <a href="{% url 'accueil' %}" class="btn-cancel">Non, annuler</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 - <span>Gestion de Bibliothèque</span> - Projet Django</p>
+        </div>
+    </div>
+</body>
+</html>

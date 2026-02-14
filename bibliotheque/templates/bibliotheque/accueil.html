@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gestion Bibliothèque</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff9f0;  /* Blanc crème */
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(255, 140, 0, 0.15);
+            overflow: hidden;
+        }
+
+        /* En-tête */
+        .header {
+            background: linear-gradient(135deg, #ff8c00, #ff6b00);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        /* Navigation */
+        .nav {
+            background-color: white;
+            padding: 15px 30px;
+            border-bottom: 2px solid #ff8c00;
+        }
+
+        .nav a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-right: 10px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .nav a:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-add {
+            background-color: #ff8c00;
+            color: white;
+        }
+
+        .btn-add:hover {
+            background-color: #ff6b00;
+        }
+
+        .btn-view {
+            background-color: #fff0e0;
+            color: #ff8c00;
+            border: 1px solid #ff8c00;
+        }
+
+        .btn-view:hover {
+            background-color: #ff8c00;
+            color: white;
+        }
+
+        /* Statistiques */
+        .stats-container {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #fff5e6, white);
+            border: 2px solid #ff8c00;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 140, 0, 0.2);
+        }
+
+        .stat-card h3 {
+            color: #ff8c00;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-number {
+            font-size: 2.8em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        /* Section livres */
+        .livres-section {
+            padding: 0 30px 30px;
+        }
+
+        .section-title {
+            color: #ff8c00;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-left: 5px solid #ff8c00;
+            padding-left: 15px;
+        }
+
+        /* Tableau */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            border: 1px solid #ffe0c0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th {
+            background-color: #ff8c00;
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ffe0c0;
+            color: #333;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #fff9f0;
+        }
+
+        /* Statuts */
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .status-available {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #81c784;
+        }
+
+        .status-borrowed {
+            background-color: #fff3e0;
+            color: #ff8c00;
+            border: 1px solid #ffb74d;
+        }
+
+        /* Boutons d'action */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.9em;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-edit {
+            background-color: #fff3e0;
+            color: #ff8c00;
+            border: 1px solid #ff8c00;
+        }
+
+        .btn-edit:hover {
+            background-color: #ff8c00;
+            color: white;
+        }
+
+        .btn-delete {
+            background-color: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef5350;
+        }
+
+        .btn-delete:hover {
+            background-color: #c62828;
+            color: white;
+        }
+
+        .btn-borrow {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #66bb6a;
+        }
+
+        .btn-borrow:hover {
+            background-color: #2e7d32;
+            color: white;
+        }
+
+        .btn-return {
+            background-color: #fff3e0;
+            color: #ff8c00;
+            border: 1px solid #ff8c00;
+        }
+
+        .btn-return:hover {
+            background-color: #ff8c00;
+            color: white;
+        }
+
+        /* Message vide */
+        .empty-message {
+            text-align: center;
+            padding: 50px;
+            background-color: #fff9f0;
+            border-radius: 10px;
+            color: #666;
+        }
+
+        .empty-message p {
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9em;
+        }
+
+        .footer span {
+            color: #ff8c00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Gestion de Bibliothèque</h1>
+            <p>Application de gestion des livres et emprunts</p>
+        </div>
+
+        <div class="nav">
+            <a href="{% url 'ajouter' %}" class="btn-add">+ Ajouter un livre</a>
+            <a href="{% url 'liste_emprunts' %}" class="btn-view">Voir les emprunts</a>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Livres disponibles</h3>
+                <div class="stat-number">{{ livres_disponibles }}</div>
+                <div class="stat-label">prêts à être empruntés</div>
+            </div>
+
+            <div class="stat-card">
+                <h3>Auteur vedette</h3>
+                {% if auteur_plus_productif %}
+                <div class="stat-number">{{ auteur_plus_productif.auteur|truncatechars:20 }}</div>
+                <div class="stat-label">{{ auteur_plus_productif.nb_livres }} livre(s)</div>
+                {% else %}
+                <div class="stat-number">-</div>
+                <div class="stat-label">aucun auteur</div>
+                {% endif %}
+            </div>
+
+            <div class="stat-card">
+                <h3>Total des livres</h3>
+                <div class="stat-number">{{ livres|length }}</div>
+                <div class="stat-label">dans la bibliothèque</div>
+            </div>
+        </div>
+
+        <div class="livres-section">
+            <h2 class="section-title">Liste des livres</h2>
+
+            {% if livres %}
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Titre</th>
+                            <th>Auteur</th>
+                            <th>ISBN</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for livre in livres %}
+                        <tr>
+                            <td><strong>{{ livre.titre }}</strong></td>
+                            <td>{{ livre.auteur }}</td>
+                            <td><code>{{ livre.isbn }}</code></td>
+                            <td>
+                                {% if livre.emprunt_set.all %}
+                                    {% for e in livre.emprunt_set.all %}
+                                        {% if not e.date_retour %}
+                                            <span class="status status-borrowed">Emprunté</span>
+                                        {% else %}
+                                            <span class="status status-available">Disponible</span>
+                                        {% endif %}
+                                    {% endfor %}
+                                {% else %}
+                                    <span class="status status-available">Disponible</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="{% url 'modifier' livre.id %}" class="btn btn-edit">Modifier</a>
+                                    <a href="{% url 'supprimer' livre.id %}" class="btn btn-delete">Supprimer</a>
+                                    {% if livre.emprunt_set.all %}
+                                        {% for e in livre.emprunt_set.all %}
+                                            {% if not e.date_retour %}
+                                                <a href="{% url 'retourner' e.id %}" class="btn btn-return">Retourner</a>
+                                            {% else %}
+                                                <a href="{% url 'emprunter' livre.id %}" class="btn btn-borrow">Emprunter</a>
+                                            {% endif %}
+                                        {% endfor %}
+                                    {% else %}
+                                        <a href="{% url 'emprunter' livre.id %}" class="btn btn-borrow">Emprunter</a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-message">
+                <p>Aucun livre dans la bibliothèque pour le moment.</p>
+                <a href="{% url 'ajouter' %}" class="btn-add" style="padding: 12px 25px;">Ajouter votre premier livre</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="footer">
+            <p>© 2026 - <span>Gestion de Bibliothèque</span> - Projet Django</p>
+        </div>
+    </div>
+</body>
+</html>

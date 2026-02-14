@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Liste des emprunts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff9f0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(255, 140, 0, 0.15);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff8c00, #ff6b00);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .nav {
+            background-color: white;
+            padding: 15px 30px;
+            border-bottom: 2px solid #ff8c00;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #fff0e0;
+            color: #ff8c00;
+            text-decoration: none;
+            border-radius: 8px;
+            border: 1px solid #ff8c00;
+            transition: all 0.3s;
+        }
+
+        .btn-back:hover {
+            background-color: #ff8c00;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .emprunts-section {
+            padding: 30px;
+        }
+
+        .section-title {
+            color: #ff8c00;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-left: 5px solid #ff8c00;
+            padding-left: 15px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            border: 1px solid #ffe0c0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        th {
+            background-color: #ff8c00;
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #ffe0c0;
+            color: #333;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #fff9f0;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .status-ongoing {
+            background-color: #fff3e0;
+            color: #ff8c00;
+            border: 1px solid #ffb74d;
+        }
+
+        .status-returned {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #81c784;
+        }
+
+        .btn-return {
+            display: inline-block;
+            padding: 6px 12px;
+            background-color: #ff8c00;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9em;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-return:hover {
+            background-color: #ff6b00;
+            transform: translateY(-2px);
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 50px;
+            background-color: #fff9f0;
+            border-radius: 10px;
+            color: #666;
+        }
+
+        .footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9em;
+        }
+
+        .footer span {
+            color: #ff8c00;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Liste des emprunts</h1>
+            <p>Historique des emprunts et retours</p>
+        </div>
+
+        <div class="nav">
+            <a href="{% url 'accueil' %}" class="btn-back">← Retour à l'accueil</a>
+        </div>
+
+        <div class="emprunts-section">
+            <h2 class="section-title">Tous les emprunts</h2>
+
+            {% if emprunts %}
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Livre</th>
+                            <th>Auteur</th>
+                            <th>Date d'emprunt</th>
+                            <th>Date de retour</th>
+                            <th>Statut</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for emprunt in emprunts %}
+                        <tr>
+                            <td><strong>{{ emprunt.livre.titre }}</strong></td>
+                            <td>{{ emprunt.livre.auteur }}</td>
+                            <td>{{ emprunt.date_emprunt|date:"d/m/Y H:i" }}</td>
+                            <td>
+                                {% if emprunt.date_retour %}
+                                    {{ emprunt.date_retour|date:"d/m/Y H:i" }}
+                                {% else %}
+                                    <em>Non retourné</em>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if emprunt.date_retour %}
+                                    <span class="status status-returned">Retourné</span>
+                                {% else %}
+                                    <span class="status status-ongoing">En cours</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if not emprunt.date_retour %}
+                                <a href="{% url 'retourner' emprunt.id %}" class="btn-return">Retourner</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-message">
+                <p>Aucun emprunt pour le moment.</p>
+                <a href="{% url 'accueil' %}" class="btn-back" style="margin-top: 15px; display: inline-block;">Voir les livres disponibles</a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="footer">
+            <p>© 2026 - <span>Gestion de Bibliothèque</span> - Projet Django</p>
+        </div>
+    </div>
+</body>
+</html>
